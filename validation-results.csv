@@ -1,0 +1,5 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"customers=8, products=8, orders=24, order_items=24; re-joined rows=24; SUM(qty*price)=52487","customers=8, products=8, orders=24, order_items=24; re-joined rows=24; SUM(qty*price)=52487",PASS,sql/validation.sql Q1-Q3; output in validation_output.txt
+T02,Missing or empty input,Order without customer_id and item without quantity are both rejected (NOT NULL),(a) REJECTED: NOT NULL constraint failed: orders.customer_id | (b) REJECTED: NOT NULL constraint failed: order_items.quantity,PASS,"validation_output.txt, T02"
+T03,Constraint violation,All 5 invalid inserts are rejected by PK / FK / CHECK constraints,duplicate order_id (PK) -> REJECTED; unknown customer (FK) -> REJECTED; unknown product (FK) -> REJECTED; quantity 0 (CHECK) -> REJECTED; status 'shipped' (CHECK) -> REJECTED,PASS,"validation_output.txt, T03"
+T04,Referential integrity of loaded data (extra),0 orphan rows; PRAGMA foreign_key_check returns no rows,orphans=0; foreign_key_check rows=0,PASS,"validation_output.txt, T04"
